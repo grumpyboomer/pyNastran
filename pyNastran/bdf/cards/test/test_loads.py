@@ -222,7 +222,10 @@ class TestLoads(unittest.TestCase):
         accel.write_card(size=8)
         accel.write_card(size=16)
         accel.write_card(size=16, is_double=True)
-        save_load_deck(model)
+        model2 = save_load_deck(model)
+        accel2 = model2.loads[sid][0]
+        assert np.allclose(accel2.locs, locs), accel2.locs
+        assert np.allclose(accel2.vals, vals), accel2.vals
 
     def test_darea_01(self):
         """tests a DAREA"""

@@ -649,7 +649,7 @@ class ACCEL(BaseCard):
         while i < nfields:
             #raise NotImplementedError('ACCEL-line 2')
             loc = double(card, i, 'loc%d' % j)
-            val = double(card, i, 'loc%d' % j)
+            val = double(card, i+1, 'val%d' % j)
             #print('i=%s j=%s len=%s loc=%s val=%s' % (i, j, len(card), loc, val))
             locs.append(loc)
             vals.append(val)
